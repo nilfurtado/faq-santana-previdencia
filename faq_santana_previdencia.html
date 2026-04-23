@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>FAQ — Aposentadoria e Pensão por Morte | Santana Previdência</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=Source+Serif+4:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue-dark: #0a2342;
+    --blue-mid: #1a4a7a;
+    --blue-light: #2e6fad;
+    --blue-pale: #e8f2fb;
+    --blue-faint: #f4f8fd;
+    --gold: #c8922a;
+    --gold-light: #fdf3e3;
+    --green-dark: #0d4a32;
+    --green-light: #e6f4ee;
+    --amber-dark: #7a4a00;
+    --amber-light: #fef3e2;
+    --text-primary: #0f1923;
+    --text-secondary: #4a5568;
+    --text-muted: #8a96a3;
+    --border: #d8e4f0;
+    --bg: #f7fafd;
+    --white: #ffffff;
+    --radius: 10px;
+    --radius-lg: 16px;
+  }
+
+  body {
+    font-family: 'Sora', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* HEADER */
+  .page-header {
+    background: var(--blue-dark);
+    padding: 2.5rem 2rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .page-header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(200,146,42,0.12);
+  }
+  .page-header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 10%;
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .header-inner { max-width: 860px; margin: 0 auto; position: relative; z-index: 1; }
+  .header-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(200,146,42,0.18);
+    color: #f0c060;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 12px; border-radius: 20px;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(200,146,42,0.3);
+  }
+  .header-badge::before { content: '⚖'; font-size: 13px; }
+  .page-header h1 {
+    font-size: clamp(22px, 4vw, 32px);
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.25;
+    margin-bottom: 0.5rem;
+  }
+  .page-header p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.6;
+  }
+  .header-refs {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-top: 1.25rem;
+  }
+  .header-ref {
+    font-size: 11px;
+    background: rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.7);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 4px 10px; border-radius: 6px;
+  }
+
+  /* MAIN */
+  .main { max-width: 860px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+  /* SEARCH */
+  .search-wrap { position: relative; margin-bottom: 1.25rem; }
+  .search-wrap::before {
+    content: '🔍';
+    position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+    font-size: 14px; pointer-events: none;
+  }
+  #searchInput {
+    width: 100%;
+    padding: 13px 16px 13px 42px;
+    font-size: 14px; font-family: 'Sora', sans-serif;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--white);
+    color: var(--text-primary);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  #searchInput:focus { border-color: var(--blue-light); }
+  #searchInput::placeholder { color: var(--text-muted); }
+
+  /* FILTERS */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1.5rem; }
+  .filter-btn {
+    font-size: 13px; font-family: 'Sora', sans-serif; font-weight: 500;
+    padding: 7px 16px; border-radius: 20px;
+    border: 1.5px solid var(--border);
+    background: var(--white);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .filter-btn:hover { border-color: var(--blue-light); color: var(--blue-light); }
+  .filter-btn.active {
+    background: var(--blue-dark);
+    color: #fff;
+    border-color: var(--blue-dark);
+  }
+
+  /* COUNT */
+  .faq-count { font-size: 13px; color: var(--text-muted); margin-bottom: 1rem; }
+
+  /* FAQ ITEMS */
+  .faq-item {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: box-shadow 0.2s, border-color 0.2s;
+  }
+  .faq-item:hover { box-shadow: 0 2px 12px rgba(10,35,66,0.07); border-color: #c0d4e8; }
+  .faq-item.is-open { border-color: var(--blue-light); box-shadow: 0 2px 16px rgba(46,111,173,0.1); }
+
+  .faq-question {
+    display: flex; align-items: center; gap: 12px;
+    padding: 16px 18px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .faq-icon {
+    width: 32px; height: 32px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; flex-shrink: 0;
+    transition: background 0.2s;
+  }
+  .icon-apos { background: var(--blue-pale); }
+  .icon-pens { background: var(--green-light); }
+  .icon-docs { background: var(--amber-light); }
+  .icon-geral { background: #f0ecff; }
+
+  .faq-q-text {
+    flex: 1;
+    font-size: 14px; font-weight: 500;
+    color: var(--text-primary);
+    line-height: 1.45;
+  }
+  .faq-badge {
+    font-size: 11px; font-weight: 600;
+    padding: 3px 10px; border-radius: 20px;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .badge-apos { background: var(--blue-pale); color: var(--blue-mid); }
+  .badge-pens { background: var(--green-light); color: var(--green-dark); }
+  .badge-docs { background: var(--amber-light); color: var(--amber-dark); }
+  .badge-geral { background: #f0ecff; color: #3c2e80; }
+
+  .faq-toggle {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 400;
+    color: var(--text-muted);
+    flex-shrink: 0;
+    transition: all 0.2s;
+    line-height: 1;
+  }
+  .faq-item.is-open .faq-toggle {
+    background: var(--blue-dark);
+    border-color: var(--blue-dark);
+    color: #fff;
+  }
+
+  .faq-answer {
+    display: none;
+    padding: 0 18px 18px 62px;
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.75;
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+  }
+  .faq-answer.open { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(-4px); } to { opacity:1; transform:translateY(0); } }
+
+  .faq-answer p { margin-bottom: 8px; }
+  .faq-answer p:last-child { margin-bottom: 0; }
+  .faq-answer ul { padding-left: 18px; margin: 8px 0; }
+  .faq-answer li { margin-bottom: 6px; }
+  .faq-answer strong { color: var(--text-primary); font-weight: 600; }
+
+  .warn-box {
+    background: var(--amber-light);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--amber-dark);
+    margin-top: 12px;
+    line-height: 1.6;
+  }
+  .warn-box::before { content: '⚠ '; font-size: 13px; }
+
+  /* NO RESULTS */
+  .no-results {
+    text-align: center; padding: 3rem 1rem;
+    color: var(--text-muted); font-size: 14px;
+  }
+
+  /* FOOTER */
+  .page-footer {
+    background: var(--blue-dark);
+    color: rgba(255,255,255,0.55);
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+  .page-footer strong { color: rgba(255,255,255,0.85); }
+
+  @media (max-width: 600px) {
+    .faq-badge { display: none; }
+    .faq-answer { padding-left: 18px; }
+    .main { padding: 1.5rem 1rem 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <div class="header-inner">
+    <div class="header-badge">Perguntas Frequentes</div>
+    <h1>Aposentadoria e Pensão por Morte</h1>
+    <p>Tire suas dúvidas sobre benefícios, requisitos e documentos necessários para solicitação junto ao Santana Previdência.</p>
+    <div class="header-refs">
+      <span class="header-ref">EC 103/2019 — Reforma da Previdência</span>
+      <span class="header-ref">IN 003/2020 – TCE/AP</span>
+      <span class="header-ref">RPPS — Município de Santana/AP</span>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+  <div class="search-wrap">
+    <input type="text" id="searchInput" placeholder="Buscar pergunta..." oninput="renderFAQ()"/>
+  </div>
+
+  <div class="filters">
+    <button class="filter-btn active" onclick="setFilter('todos',this)">Todos</button>
+    <button class="filter-btn" onclick="setFilter('apos',this)">Aposentadoria</button>
+    <button class="filter-btn" onclick="setFilter('pens',this)">Pensão por morte</button>
+    <button class="filter-btn" onclick="setFilter('docs',this)">Documentos</button>
+    <button class="filter-btn" onclick="setFilter('geral',this)">Geral</button>
+  </div>
+
+  <p class="faq-count" id="faqCount"></p>
+  <div id="faqList"></div>
+</main>
+
+<footer class="page-footer">
+  <strong>Santana Previdência</strong> · RPPS do Município de Santana – AP<br>
+  Base legal: EC 103/2019 · Instrução Normativa 003/2020 – TCE/AP<br>
+  Em caso de dúvidas, acesse a <strong>Central de Serviços</strong> ou entre em contato pelo <strong>Fale Conosco</strong>.
+</footer>
+
+<script>
+const faqs = [
+  {
+    cat:"geral", icon:"🏛",
+    q:"O que é o Santana Previdência e quem tem direito aos benefícios?",
+    a:`<p>O Santana Previdência é o Regime Próprio de Previdência Social (RPPS) do município de Santana-AP. Têm direito aos benefícios todos os <strong>servidores efetivos (concursados)</strong> que contribuem regularmente para o regime.</p>
+    <p>Servidores temporários, comissionados e empregados públicos não são vinculados ao RPPS — eles pertencem ao RGPS (INSS).</p>`
+  },
+  {
+    cat:"apos", icon:"📋",
+    q:"Quais são os tipos de aposentadoria disponíveis no RPPS?",
+    a:`<ul>
+      <li><strong>Voluntária por idade e tempo de contribuição</strong> — regra geral pós EC 103/2019</li>
+      <li><strong>Por incapacidade permanente</strong> — invalidez total e definitiva para o trabalho, comprovada por laudo médico pericial</li>
+      <li><strong>Compulsória</strong> — ao completar 75 anos de idade</li>
+      <li><strong>Especial</strong> — para servidores com deficiência ou que exercem atividades de risco</li>
+    </ul>`
+  },
+  {
+    cat:"apos", icon:"📋",
+    q:"Quais são os requisitos para aposentadoria voluntária (regra permanente)?",
+    a:`<p>Pela regra permanente da EC 103/2019, o servidor deve cumprir <strong>cumulativamente</strong>:</p>
+    <ul>
+      <li>Idade mínima: <strong>62 anos</strong> (mulher) ou <strong>65 anos</strong> (homem)</li>
+      <li>Tempo mínimo de contribuição: <strong>25 anos</strong></li>
+      <li>Tempo no serviço público: <strong>10 anos</strong></li>
+      <li>Tempo no cargo atual: <strong>5 anos</strong></li>
+    </ul>`
+  },
+  {
+    cat:"apos", icon:"📋",
+    q:"Existem regras de transição para servidores que já estavam no serviço público antes da reforma?",
+    a:`<p>Sim. Servidores que ingressaram antes de <strong>13/11/2019</strong> podem optar por uma das regras de transição:</p>
+    <ul>
+      <li><strong>Regra por pontos</strong> — soma de idade + tempo de contribuição (progressiva até 87 pontos para mulher e 97 para homem)</li>
+      <li><strong>Pedágio de 50%</strong> — para quem faltava até 2 anos para se aposentar na data da reforma</li>
+      <li><strong>Pedágio de 100%</strong> — cumprir o dobro do tempo que faltava, com idade mínima de 57 anos (mulher) ou 60 anos (homem)</li>
+      <li><strong>Idade progressiva</strong> — idade mínima crescente até atingir 62 anos (mulher) ou 65 anos (homem)</li>
+    </ul>`
+  },
+  {
+    cat:"apos", icon:"📋",
+    q:"Como é calculado o valor da aposentadoria?",
+    a:`<p>O valor corresponde a <strong>60% da média aritmética</strong> das remunerações desde julho/1994 (ou início da contribuição), acrescido de <strong>2% por ano</strong> de contribuição que exceder 20 anos.</p>
+    <p>Para atingir <strong>100% da média</strong>, são necessários 40 anos de contribuição.</p>`
+  },
+  {
+    cat:"apos", icon:"📋",
+    q:"O que é a aposentadoria por incapacidade permanente?",
+    a:`<p>É concedida ao servidor que, por doença ou acidente, fica totalmente incapacitado de forma definitiva para o trabalho. É necessário <strong>laudo médico pericial</strong> comprovando a incapacidade.</p>
+    <p>O valor pode ser <strong>integral (100% da remuneração)</strong> se a incapacidade decorrer de acidente em serviço, doença profissional ou doença grave prevista em lei.</p>`
+  },
+  {
+    cat:"docs", icon:"📄",
+    q:"Quais documentos são necessários para pedir aposentadoria?",
+    a:`<p>Conforme a <strong>Instrução Normativa 003/2020 – TCE/AP</strong>:</p>
+    <ul>
+      <li>RG, CPF e Título de Eleitor (cópias simples)</li>
+      <li>Comprovante de residência atualizado com telefone e e-mail</li>
+      <li>Carteira de Trabalho e número do PIS/PASEP</li>
+      <li>Certidão de casamento ou declaração de união estável (se houver dependentes)</li>
+      <li>RG e CPF dos dependentes (cônjuge ou filhos até 21 anos)</li>
+      <li>Certificado de reservista (para homens)</li>
+      <li>Cartão de conta corrente bancária</li>
+      <li>Decreto de nomeação e termo de posse</li>
+      <li>Declaração de inexistência de processo disciplinar (emitida pela Corregedoria do Município)</li>
+      <li>Certidão de Tempo de Contribuição/Serviço (PMS)</li>
+      <li>Fichas financeiras de todo o período em exercício (PMS)</li>
+      <li>Certidão de Tempo de Contribuição emitida pelo INSS (original)</li>
+    </ul>
+    <div class="warn-box">Para professores: apresentar declarações escolares com função exercida e datas de início e término, emitidas pelas instituições de ensino onde o servidor atuou.</div>`
+  },
+  {
+    cat:"docs", icon:"📄",
+    q:"Professores precisam apresentar documentos específicos?",
+    a:`<p>Sim. Além dos documentos gerais, professores devem apresentar <strong>declarações escolares</strong> de cada instituição onde atuaram, contendo:</p>
+    <ul>
+      <li>Função exercida</li>
+      <li>Data de início do exercício</li>
+      <li>Data de término do exercício</li>
+    </ul>
+    <p>As declarações devem ser emitidas pelas próprias instituições de ensino e assinadas pelo responsável.</p>`
+  },
+  {
+    cat:"docs", icon:"📄",
+    q:"Posso solicitar aposentadoria por meio de procurador?",
+    a:`<p>Sim. Em caso de representação por procurador, é necessário anexar:</p>
+    <ul>
+      <li>Procuração autenticada em cartório</li>
+      <li>RG e CPF do procurador</li>
+    </ul>
+    <div class="warn-box">O modelo de procuração está disponível para download na seção Serviços do site do Santana Previdência.</div>`
+  },
+  {
+    cat:"pens", icon:"🌿",
+    q:"O que é a pensão por morte e quem tem direito?",
+    a:`<p>A pensão por morte é o benefício pago aos <strong>dependentes do servidor falecido</strong>. Têm direito:</p>
+    <ul>
+      <li>Cônjuge ou companheiro(a)</li>
+      <li>Filhos menores de 21 anos</li>
+      <li>Filhos com deficiência ou inválidos (sem limite de idade)</li>
+      <li>Ex-cônjuge beneficiário de pensão alimentícia</li>
+      <li>Enteados e tutelados (mediante comprovação de dependência econômica)</li>
+    </ul>`
+  },
+  {
+    cat:"pens", icon:"🌿",
+    q:"Qual é o valor da pensão por morte?",
+    a:`<p>O valor é calculado com base na aposentadoria do servidor:</p>
+    <ul>
+      <li>Cota familiar base: <strong>50%</strong></li>
+      <li>Acréscimo por dependente: <strong>10% cada</strong> (podendo chegar a 100%)</li>
+      <li>Dependente menor de 18 anos: cota de <strong>20%</strong></li>
+      <li>Dependente inválido ou com deficiência grave: pode atingir <strong>100%</strong></li>
+    </ul>`
+  },
+  {
+    cat:"pens", icon:"🌿",
+    q:"A pensão por morte tem prazo de duração?",
+    a:`<p>Para cônjuge ou companheiro(a), o prazo varia conforme a idade na data do óbito:</p>
+    <ul>
+      <li>Menos de 21 anos ou menos de 3 anos de casamento: <strong>3 anos</strong></li>
+      <li>21 a 26 anos: <strong>6 anos</strong></li>
+      <li>27 a 29 anos: <strong>10 anos</strong></li>
+      <li>30 a 40 anos: <strong>15 anos</strong></li>
+      <li>41 a 43 anos: <strong>20 anos</strong></li>
+      <li>44 anos ou mais: <strong>vitalícia</strong></li>
+    </ul>
+    <p>Para filhos, a pensão cessa aos 21 anos, salvo deficiência ou invalidez comprovada.</p>`
+  },
+  {
+    cat:"docs", icon:"📄",
+    q:"Quais documentos do ex-servidor são necessários para solicitar pensão por morte?",
+    a:`<p>Conforme a <strong>Instrução Normativa 003/2020 – TCE/AP</strong>:</p>
+    <ul>
+      <li>RG e CPF do ex-servidor</li>
+      <li>Carteira de Trabalho (CTPS) e número do PIS/PASEP</li>
+      <li>Decreto de nomeação e termo de posse no cargo público</li>
+      <li>Certidão de óbito autenticada</li>
+      <li>Certidão de Tempo de Contribuição do INSS (se emitida antes do óbito)</li>
+      <li>Certidão de Tempo de Contribuição/Serviço emitida pela PMS</li>
+      <li>Fichas financeiras de todo o período de exercício no serviço público</li>
+    </ul>`
+  },
+  {
+    cat:"docs", icon:"📄",
+    q:"Quais documentos os dependentes precisam apresentar para solicitar pensão por morte?",
+    a:`<ul>
+      <li>RG e CPF do(s) dependente(s)</li>
+      <li>Certidão de casamento atualizada</li>
+      <li>Declaração de união estável + 3 documentos que comprovem a convivência</li>
+      <li>Certidão de nascimento dos filhos (menores de 21 anos)</li>
+      <li>Comprovante de residência atualizado (emitido nos últimos <strong>90 dias</strong>)</li>
+      <li>Comprovante bancário de conta corrente (cartão ou documento oficial do banco)</li>
+      <li>Procuração pública autenticada com RG e CPF do representante legal (quando aplicável)</li>
+    </ul>
+    <div class="warn-box">O comprovante de residência deve ter no máximo 90 dias de emissão na data do protocolo.</div>`
+  },
+  {
+    cat:"geral", icon:"🏛",
+    q:"Como solicitar aposentadoria ou pensão no Santana Previdência?",
+    a:`<p>O requerimento pode ser feito de duas formas:</p>
+    <ul>
+      <li><strong>Online:</strong> pela Central de Serviços com formulários digitais 1Doc, disponível no site do Santana Previdência</li>
+      <li><strong>Presencial:</strong> comparecer à sede do Santana Previdência com toda a documentação exigida</li>
+    </ul>
+    <p>Em caso de dúvidas, utilize o canal <strong>Fale Conosco</strong> no site.</p>`
+  },
+  {
+    cat:"geral", icon:"🏛",
+    q:"Onde encontro o formulário de requerimento de aposentadoria ou pensão?",
+    a:`<p>Os formulários estão disponíveis na seção <strong>Central de Serviços</strong> do site do Santana Previdência, por meio da plataforma digital <strong>1Doc</strong>.</p>
+    <p>O modelo de procuração também está disponível para download na seção <strong>Serviços</strong> do site.</p>`
+  },
+];
+
+let currentFilter = "todos";
+
+function setFilter(cat, btn) {
+  currentFilter = cat;
+  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderFAQ();
+}
+
+function toggle(id) {
+  const item = document.getElementById("item-" + id);
+  const ans = document.getElementById("ans-" + id);
+  const tog = document.getElementById("tog-" + id);
+  const open = ans.classList.contains("open");
+  document.querySelectorAll(".faq-answer").forEach(a => a.classList.remove("open"));
+  document.querySelectorAll(".faq-item").forEach(i => i.classList.remove("is-open"));
+  document.querySelectorAll(".faq-toggle").forEach(t => t.textContent = "+");
+  if (!open) {
+    ans.classList.add("open");
+    item.classList.add("is-open");
+    tog.textContent = "−";
+  }
+}
+
+function badgeClass(c) { return c==="apos"?"badge-apos":c==="pens"?"badge-pens":c==="docs"?"badge-docs":"badge-geral"; }
+function badgeLabel(c) { return c==="apos"?"Aposentadoria":c==="pens"?"Pensão":c==="docs"?"Documentos":"Geral"; }
+function iconClass(c) { return c==="apos"?"icon-apos":c==="pens"?"icon-pens":c==="docs"?"icon-docs":"icon-geral"; }
+
+function renderFAQ() {
+  const search = document.getElementById("searchInput").value.toLowerCase();
+  const filtered = faqs.filter(f => {
+    const catOk = currentFilter === "todos" || f.cat === currentFilter;
+    const searchOk = !search || f.q.toLowerCase().includes(search);
+    return catOk && searchOk;
+  });
+
+  document.getElementById("faqCount").textContent =
+    filtered.length + " pergunta" + (filtered.length !== 1 ? "s encontradas" : " encontrada");
+
+  const list = document.getElementById("faqList");
+  if (!filtered.length) {
+    list.innerHTML = '<div class="no-results">Nenhuma pergunta encontrada para sua busca.</div>';
+    return;
+  }
+  list.innerHTML = filtered.map((f, i) => `
+    <div class="faq-item" id="item-${i}">
+      <div class="faq-question" onclick="toggle(${i})">
+        <div class="faq-icon ${iconClass(f.cat)}">${f.icon}</div>
+        <span class="faq-q-text">${f.q}</span>
+        <span class="faq-badge ${badgeClass(f.cat)}">${badgeLabel(f.cat)}</span>
+        <span class="faq-toggle" id="tog-${i}">+</span>
+      </div>
+      <div class="faq-answer" id="ans-${i}">${f.a}</div>
+    </div>
+  `).join("");
+}
+
+renderFAQ();
+</script>
+</body>
+</html>
